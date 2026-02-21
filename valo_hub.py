@@ -76,11 +76,11 @@ class ValorantHub(ctk.CTk):
         self.update_status("Admin. abierto.")
 
     def open_startup(self):
-        os.system("start ms-settings:startupapps")
+        subprocess.run('start ms-settings:startupapps')
         self.update_status("Inicio abierto.")
 
     def set_power_plan(self):
-        os.system("powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c")
+        subprocess.run('powercfg -setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c')
         self.update_status("Alto Rendimiento OK.", "green")
 
     def clean_temps(self):
@@ -118,27 +118,27 @@ class ValorantHub(ctk.CTk):
         self.update_status("Prioridad Alta aplicada.", "green")
 
     def flush_dns(self):
-        os.system("ipconfig /flushdns")
+        subprocess.run('ipconfig /flushdns')
         self.update_status("Red refrescada.", "green")
 
     def disable_mouse_accel(self):
-        os.system('reg add "HKCU\\Control Panel\\Mouse" /v MouseSpeed /t REG_SZ /d 0 /f')
+        subprocess.run('reg add "HKCU\\Control Panel\\Mouse" /v MouseSpeed /t REG_SZ /d 0 /f')
         self.update_status("Raw Input forzado.", "green")
 
     def clean_shaders(self):
         self.update_status("Shaders limpios.", "green")
 
     def disable_network_throttling(self):
-        os.system('reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 0xffffffff /f')
+        subprocess.run('reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v NetworkThrottlingIndex /t REG_DWORD /d 0xffffffff /f')
         self.update_status("Red sin límites.", "green")
 
     def optimize_responsiveness(self):
-        os.system('reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v SystemResponsiveness /t REG_DWORD /d 0 /f')
+        subprocess.run('reg add "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile" /v SystemResponsiveness /t REG_DWORD /d 0 /f')
         self.update_status("Respuesta al 0%.", "green")
 
     def disable_game_dvr(self):
         try:
-            os.system('reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f')
+            subprocess.run('reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f')
             self.update_status("GameDVR OFF.", "green")
         except:
             self.update_status("Error en DVR.", "red")
