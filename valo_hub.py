@@ -84,15 +84,28 @@ class ValorantHub(ctk.CTk):
         self.update_status("Alto Rendimiento OK.", "green")
 
     def clean_temps(self):
-        temp_paths = [os.environ.get('TEMP'), r'C:\Windows\Temp', os.path.join(os.environ.get('LOCALAPPDATA'), 'Temp')]
+        temp_paths = [r"C:\Windows\Temp"]
+
+        temp = os.environ.get("TEMP")
+        if temp:
+            temp_paths.append(temp)
+
+        local = os.environ.get("LOCALAPPDATA")
+        if local:
+            temp_paths.append(os.path.join(local, "Temp"))
+
         for path in temp_paths:
             if os.path.exists(path):
                 for f in os.listdir(path):
                     try:
                         p = os.path.join(path, f)
-                        if os.path.isfile(p): os.unlink(p)
-                        else: shutil.rmtree(p)
-                    except: continue
+                        if os.path.isfile(p):
+                            os.unlink(p)
+                        else:
+                            shutil.rmtree(p)
+                    except Exception: 
+                        continue
+        
         self.update_status("Temporales limpios.", "green")
 
     def kill_bloatware(self):
