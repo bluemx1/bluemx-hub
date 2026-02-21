@@ -1,0 +1,14 @@
+[project]
+name = "bluemx-hub"
+version = "1.0.0"
+description = "Herramienta de optimización de Windows y red para el gaming y esports."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "customtkinter>=5.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.19.0",
+]
