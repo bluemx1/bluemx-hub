@@ -33,42 +33,40 @@ class ValorantHub(ctk.CTk):
         twitter_blue = "#1DA1F2"
 
         # Encabezado
-        self.label = ctk.CTkLabel(self, text="BLUEMX HUB 1.0", font=("Arial Black", 36), text_color=azul_rey)
-        self.label.pack(pady=(20, 0))
-        self.sub_label = ctk.CTkLabel(self, text="Advanced Performance & Network Optimization", font=("Consolas", 12), text_color="gray")
-        self.sub_label.pack(pady=(0, 20))
+        ctk.CTkLabel(self, text="BLUEMX HUB 1.0", font=("Arial Black", 36), text_color=azul_rey).pack(pady=(20, 0))
+        ctk.CTkLabel(self, text="Advanced Performance & Network Optimization", font=("Consolas", 12), text_color="gray").pack(pady=(0, 20))
 
-        self.main_frame = ctk.CTkFrame(self, fg_color="transparent")
-        self.main_frame.pack(fill="both", expand=True, padx=20)
+        main_frame = ctk.CTkFrame(self, fg_color="transparent")
+        main_frame.pack(fill="both", expand=True, padx=20)
 
         # Columna Izquierda
-        self.col_sys = ctk.CTkFrame(self.main_frame, fg_color="#141414", corner_radius=15)
-        self.col_sys.pack(side="left", fill="both", expand=True, padx=10, pady=10)
-        ctk.CTkLabel(self.col_sys, text="⚙️ SISTEMA", font=("Arial", 16, "bold")).pack(pady=15)
+        col_sys = ctk.CTkFrame(main_frame, fg_color="#141414", corner_radius=15)
+        col_sys.pack(side="left", fill="both", expand=True, padx=10, pady=10)
+        ctk.CTkLabel(col_sys, text="⚙️ SISTEMA", font=("Arial", 16, "bold")).pack(pady=15)
         
-        ctk.CTkButton(self.col_sys, text="Admin. Dispositivos", command=self.open_device_manager, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
-        ctk.CTkButton(self.col_sys, text="Apps de Inicio", command=self.open_startup, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
-        ctk.CTkButton(self.col_sys, text="Alto Rendimiento", command=self.set_power_plan, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
-        ctk.CTkButton(self.col_sys, text="Limpiar Temps", command=self.clean_temps, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
-        ctk.CTkButton(self.col_sys, text="Cerrar Basura", command=self.kill_bloatware, fg_color="#8B0000").pack(pady=8, padx=20, fill="x")
+        ctk.CTkButton(col_sys, text="Admin. Dispositivos", command=self.open_device_manager, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
+        ctk.CTkButton(col_sys, text="Apps de Inicio", command=self.open_startup, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
+        ctk.CTkButton(col_sys, text="Alto Rendimiento", command=self.set_power_plan, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
+        ctk.CTkButton(col_sys, text="Limpiar Temps", command=self.clean_temps, fg_color="#2b2b2b").pack(pady=8, padx=20, fill="x")
+        ctk.CTkButton(col_sys, text="Cerrar Basura", command=self.kill_bloatware, fg_color="#8B0000").pack(pady=8, padx=20, fill="x")
 
         # Columna Derecha
-        self.col_game = ctk.CTkFrame(self.main_frame, fg_color="#141414", corner_radius=15)
-        self.col_game.pack(side="right", fill="both", expand=True, padx=10, pady=10)
-        ctk.CTkLabel(self.col_game, text="🎯 RED Y JUEGO", font=("Arial", 16, "bold"), text_color=valo_red).pack(pady=15)
+        col_game = ctk.CTkFrame(main_frame, fg_color="#141414", corner_radius=15)
+        col_game.pack(side="right", fill="both", expand=True, padx=10, pady=10)
+        ctk.CTkLabel(col_game, text="🎯 RED Y JUEGO", font=("Arial", 16, "bold"), text_color=valo_red).pack(pady=15)
 
-        ctk.CTkButton(self.col_game, text="Prioridad Alta", command=self.set_cpu_priority, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
-        ctk.CTkButton(self.col_game, text="Flush DNS", command=self.flush_dns, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
-        ctk.CTkButton(self.col_game, text="Raw Input", command=self.disable_mouse_accel, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
-        ctk.CTkButton(self.col_game, text="Clean Shaders", command=self.clean_shaders, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
-        ctk.CTkButton(self.col_game, text="No Throttling", command=self.disable_network_throttling, fg_color="#005e8a").pack(pady=7, padx=20, fill="x")
-        ctk.CTkButton(self.col_game, text="Max Response", command=self.optimize_responsiveness, fg_color="#005e8a").pack(pady=7, padx=20, fill="x")
-        ctk.CTkButton(self.col_game, text="Disable GameDVR", command=self.disable_game_dvr, fg_color="#005e8a").pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="Prioridad Alta", command=self.set_cpu_priority, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="Flush DNS", command=self.flush_dns, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="Raw Input", command=self.disable_mouse_accel, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="Clean Shaders", command=self.clean_shaders, fg_color=valo_red).pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="No Throttling", command=self.disable_network_throttling, fg_color="#005e8a").pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="Max Response", command=self.optimize_responsiveness, fg_color="#005e8a").pack(pady=7, padx=20, fill="x")
+        ctk.CTkButton(col_game, text="Disable GameDVR", command=self.disable_game_dvr, fg_color="#005e8a").pack(pady=7, padx=20, fill="x")
 
         # Promo y Status
-        self.promo_label = ctk.CTkLabel(self, text="¿Te funcionó? Follow en X! @blue_mx", font=("Arial", 12, "bold", "underline"), text_color=twitter_blue, cursor="hand2")
-        self.promo_label.pack(side="bottom", pady=(0, 15))
-        self.promo_label.bind("<Button-1>", lambda e: webbrowser.open("https://x.com/blue_mx"))
+        promo_label = ctk.CTkLabel(self, text="¿Te funcionó? Follow en X! @blue_mx", font=("Arial", 12, "bold", "underline"), text_color=twitter_blue, cursor="hand2")
+        promo_label.pack(side="bottom", pady=(0, 15))
+        promo_label.bind("<Button-1>", lambda e: webbrowser.open("https://x.com/blue_mx"))
 
         self.status_label = ctk.CTkLabel(self, text="Listo.", font=("Consolas", 11), text_color="green")
         self.status_label.pack(side="bottom", pady=(5, 5))
